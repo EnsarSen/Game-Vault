@@ -26,7 +26,6 @@ app.add_middleware(
 )
 
 
-@app.get("/token")
 def get_token():
     token = requests.post(
         f"https://id.twitch.tv/oauth2/token?client_id={client_id}&client_secret={client_secret}&grant_type=client_credentials"
@@ -35,8 +34,8 @@ def get_token():
     return token.json()
 
 
-@app.get("/games")
-def get_games():
+@app.get("/games/{game_name}")
+def get_games(game_name: str):
     pytoken = get_token()
 
     bearer = pytoken["token_type"]
@@ -45,8 +44,12 @@ def get_games():
         "Authorization": f"{bearer} {pytoken["access_token"]}",
     }
 
-    url = "https://api.igdb.com/v4/games/"
+    url = "https://api.igdb.com/v4/games"
 
-    games = requests.post(url, headers=headers, data='search "Persona"; fields name;')
+    games = requests.post(
+        url,
+        headers=headers,
+        data=f'search "{game_name}"; fields name; limit 50; where version_parent = null & game_type = (0,8,9,10,11);',
+    )
 
     return games.json()

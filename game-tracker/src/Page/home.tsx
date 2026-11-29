@@ -1,34 +1,35 @@
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 
 const Home = () => {
-  const getToken = async () => {
-    const response = await fetch("http://127.0.0.1:8000/token");
-
-    const token = await response.json();
-
-    return token;
-  };
+  const [searchedGame, setSearchedGame] = useState<string>("");
 
   const getGames = async () => {
-    const response = await fetch("http://127.0.0.1:8000/games");
+    const response = await fetch(`http://127.0.0.1:8000/games/${searchedGame}`);
 
     const games = await response.json();
 
     return games;
   };
 
-  const { data: tokenData } = useQuery({
-    queryKey: ["token"],
-    queryFn: () => getToken(),
-  });
-
   const { data: gameData } = useQuery({
-    queryKey: ["game"],
+    queryKey: ["game", searchedGame],
     queryFn: () => getGames(),
+    enabled: searchedGame.length > 0,
   });
 
   console.log(gameData);
-  return <h1>Hello</h1>;
+
+  return (
+    <div>
+      <input
+        id="searchBar"
+        onChange={(e) => {
+          setSearchedGame(e.target.value);
+        }}
+      />
+    </div>
+  );
 };
 
 export default Home;
