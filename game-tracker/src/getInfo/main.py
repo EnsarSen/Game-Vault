@@ -53,3 +53,23 @@ def get_games(game_name: str):
     )
 
     return games.json()
+
+@app.get("/selected_game/{selected_game_id}")
+def get_game_details(selected_game_id: int):
+    pytoken = get_token()
+    
+    bearer = pytoken["token_type"]
+    headers = {
+        "Client-ID": client_id,
+        "Authorization": f"{bearer} {pytoken["access_token"]}",
+    }
+    
+    url = "https://api.igdb.com/v4/games"
+    
+    selected_game = requests.post(
+        url,
+        headers=headers,
+        data=f' fields name, involved_companies, release_dates.human, cover.url, summary, genres.name, total_rating, id, platforms.name, first_release_date; limit 1; where id = {selected_game_id};',
+    )
+    
+    return selected_game.json()
