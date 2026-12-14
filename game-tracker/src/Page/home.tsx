@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import type {gameType} from "../types/type" 
+import { GameCard } from "../assets/gameCard";
+import type {gameNeed} from "../types/type" 
 const Home = () => {
   const [searchedGame, setSearchedGame] = useState<string>("");
   const [selectedGame, setSelectedGame] = useState<number>()
@@ -41,11 +42,15 @@ const Home = () => {
     <div>
      <input id="searchBar" placeholder="Enter game" value={searchedGame}onChange={(e) => {setSearchedGame(e.target.value); }}/>
     
-      {gamesData?.map((games: gameType) =>(
+      {gamesData?.map((games: gameNeed) =>(
         <div key={games.id}>
         <button id="searchedButton" onClick={() => {setSelectedGame(games.id); setSearchedGame("")}}>{games.name}</button>
         </div>
       ))}
+     { gameData != undefined && <GameCard game={gameData[0]}/>}
+      
+         
+      
       
 
     </div>

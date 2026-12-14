@@ -69,7 +69,7 @@ def get_game_details(selected_game_id: int):
     selected_game = requests.post(
         url,
         headers=headers,
-        data=f' fields name, involved_companies, release_dates.human, cover.url, summary, genres.name, total_rating, id, platforms.name, first_release_date; limit 1; where id = {selected_game_id};',
+        data=f' fields name, involved_companies.developer,involved_companies.company.name, release_dates.human, cover.url, summary, genres.name, total_rating, id, platforms.name, first_release_date; limit 1; where id = {selected_game_id};',
     )
     
     return selected_game.json()
